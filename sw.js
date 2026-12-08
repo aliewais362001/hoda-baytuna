@@ -5,7 +5,7 @@ firebase.messaging().onBackgroundMessage(p=>{const n=(p&&p.notification)||{};sel
 const PRE=["./","index.html","manifest.webmanifest","evidence.html","adhkar.js","1-baytuna-192.png","2-baytuna-512.png","3-baytuna-maskable-512.png","3-icon.svg","icon.svg","fonts/AmiriQuran.ttf"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^hoda-v\d+$/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-const AC="hoda-audio-v2",AMAX=120;
+const AC="hoda-audio-v3",AMAX=120;
 function trimA(c){c.keys().then(ks=>{const ex=ks.length-AMAX;for(let i=0;i<ex;i++)c.delete(ks[i])}).catch(()=>{})}
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
 if(/\.mp3(\?.*)?$/.test(u.pathname)||/\/audio\//.test(u.pathname)){
