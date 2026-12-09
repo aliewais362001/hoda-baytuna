@@ -1,8 +1,8 @@
-const C="hoda-v170-staging";
+const C="hoda-v171-staging";
 try{importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
 firebase.initializeApp({apiKey:"AIzaSyAmdXhBAXsVJHf4wV2UYXRQNcU5R4AC8FE",authDomain:"hoda-baytuna.firebaseapp.com",projectId:"hoda-baytuna",storageBucket:"hoda-baytuna.firebasestorage.app",messagingSenderId:"332147594290",appId:"1:332147594290:web:0621fe69e28c7529d8182b"});
 firebase.messaging().onBackgroundMessage(p=>{const n=(p&&p.notification)||{};self.registration.showNotification(n.title||"بيتنا",{body:n.body||"",icon:"1-baytuna-192.png",dir:"rtl",lang:"ar",data:{url:"./"}})})}catch(e){}
-const PRE=["./","index.html","evidence.html","manifest.webmanifest","adhkar.js?v=51","4-icon-192.png","5-icon-512.png","6-icon-maskable-512.png","fonts/AmiriQuran.ttf"];
+const PRE=["./","index.html","evidence.html","manifest.webmanifest","adhkar.js?v=52","4-icon-192.png","5-icon-512.png","6-icon-maskable-512.png","fonts/AmiriQuran.ttf"];
 const OFFHTML='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بيتنا</title><body style="font-family:sans-serif;background:#fdf8f5;color:#7a2338;text-align:center;padding:40px 20px"><h2>لا يوجد اتصال بالإنترنت</h2><p>افتح التطبيق مرة واحدة مع الإنترنت ليحفظ نفسه، وبعدها يعمل بدونه.</p><p><a href="./" style="color:#7a2338">إعادة المحاولة</a></p></body></html>';
 function offResp(){return new Response(OFFHTML,{status:200,headers:{"Content-Type":"text/html; charset=utf-8"}})}
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>fetch(new Request(u,{cache:"reload"})).then(x=>{if(x&&x.ok)return c.put(u,x)}).catch(()=>{})))))});
