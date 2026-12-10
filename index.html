@@ -1293,7 +1293,7 @@ document.addEventListener("touchstart",function(e){if(e.touches.length!==1){ok=f
 document.addEventListener("touchmove",function(e){if(!ok||e.touches.length!==1||!e.cancelable)return;var t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(dy>6&&Math.abs(dy)>Math.abs(dx)&&se().scrollTop<=0&&window.scrollY<=0)e.preventDefault()},{passive:false});
 document.addEventListener("touchend",function(){ok=false},{passive:true});document.addEventListener("touchcancel",function(){ok=false},{passive:true})})()</script>
 <script>(function(){var d;function m(t){if(!d){d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:10px;right:10px;bottom:76px;z-index:9999;background:#7a2338;color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none";document.body.appendChild(d)}d.textContent=t;d.style.display="block";clearTimeout(d._t);d._t=setTimeout(function(){d.style.display="none"},4500)}
-window.addEventListener("offline",function(){m("أنت بدون إنترنت. البطاقات والأذكار تعمل، أما الصوت والروابط الخارجية فتحتاج إنترنت.")});
+
 document.addEventListener("click",function(e){if(navigator.onLine)return;var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^https?:/.test(a.getAttribute("href"))&&a.origin!==location.origin){e.preventDefault();m("هذا الرابط يحتاج إنترنت. جرّب بعد الاتصال.")}},true)})()</script>
 </body>
 </html>
