@@ -2,6 +2,11 @@
   "id": "/hoda-baytuna/",
   "name": "على هدي النبي ﷺ: بيتنا",
   "short_name": "هدي النبي ﷺ",
+  "description": "بيتنا: دروس وبطاقات موثقة لبناء البيت المسلم على هدي النبي ﷺ، مع مواقيت الصلاة والأذكار والمسبحة.",
+  "categories": [
+    "education",
+    "lifestyle"
+  ],
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/hoda-baytuna/",
@@ -51,6 +56,32 @@
         {
           "src": "./masbaha/icon-512.png",
           "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "مواقيت الصلاة",
+      "short_name": "المواقيت",
+      "description": "مواقيت الصلاة والصلاة القادمة",
+      "url": "./?go=adh",
+      "icons": [
+        {
+          "src": "./4-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "أذكار الصباح",
+      "short_name": "الأذكار",
+      "description": "أذكار الصباح من حصن المسلم",
+      "url": "./?go=adh&adh=am",
+      "icons": [
+        {
+          "src": "./4-icon-192.png",
+          "sizes": "192x192",
           "type": "image/png"
         }
       ]
