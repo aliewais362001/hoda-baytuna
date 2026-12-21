@@ -1,4 +1,4 @@
-const C="hoda-v176-staging";
+const C="hoda-v177-staging";
 try{importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
 firebase.initializeApp({apiKey:"AIzaSyAmdXhBAXsVJHf4wV2UYXRQNcU5R4AC8FE",authDomain:"hoda-baytuna.firebaseapp.com",projectId:"hoda-baytuna",storageBucket:"hoda-baytuna.firebasestorage.app",messagingSenderId:"332147594290",appId:"1:332147594290:web:0621fe69e28c7529d8182b"});
 firebase.messaging().onBackgroundMessage(p=>{const n=(p&&p.notification)||{};self.registration.showNotification(n.title||"بيتنا",{body:n.body||"",icon:"1-baytuna-192.png",dir:"rtl",lang:"ar",data:{url:"./"}})})}catch(e){}
@@ -6,7 +6,7 @@ const PRE=["./","index.html","evidence.html","manifest.webmanifest","adhkar.js?v
 const OFFHTML='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بيتنا</title><body style="font-family:sans-serif;background:#fdf8f5;color:#7a2338;text-align:center;padding:40px 20px"><h2>لا يوجد اتصال بالإنترنت</h2><p>افتح التطبيق مرة واحدة مع الإنترنت ليحفظ نفسه، وبعدها يعمل بدونه.</p><p><a href="./" style="color:#7a2338">إعادة المحاولة</a></p></body></html>';
 function offResp(){return new Response(OFFHTML,{status:200,headers:{"Content-Type":"text/html; charset=utf-8"}})}
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>fetch(new Request(u,{cache:"reload"})).then(x=>{if(x&&x.ok)return c.put(u,x)}).catch(()=>{})))))});
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^hoda-v\d+(-staging)?$/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^hoda-v\d+(-staging)?$/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim()).then(()=>self.clients.matchAll({type:"window"})).then(cs=>Promise.all(cs.map(c=>{try{return c.navigate(c.url)}catch(x){return null}})))));
 const AC="hoda-audio-v3",AMAX=120;
 function trimA(c){c.keys().then(ks=>{const ex=ks.length-AMAX;for(let i=0;i<ex;i++)c.delete(ks[i])}).catch(()=>{})}
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
@@ -19,6 +19,7 @@ return gofq(fr).then(x=>{if(x&&(x.status===200||x.type==="opaque")){const y=x.cl
 if(u.origin!==location.origin){
 if(u.hostname==="api.aladhan.com"){e.respondWith(fetch(r).then(x=>{if(x&&x.ok){const y=x.clone();caches.open(C).then(cc=>cc.put(r,y)).catch(()=>{})}return x}).catch(()=>caches.match(r)))}
 return}
+if(r.mode==="navigate"){e.respondWith(fetch(r.url,{cache:"no-store",credentials:"same-origin"}).then(x=>{if(x&&x.ok){const cp=x.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return x}).catch(()=>caches.open(C).then(c=>c.match(r,{ignoreSearch:true}).then(m=>m||c.match("index.html")).then(m=>m||c.match("./")).then(m=>m||offResp()))));return}
 e.respondWith(caches.open(C).then(c=>c.match(r,{ignoreSearch:true}).then(m=>{
 const net=fetch(r).then(x=>{if(x&&x.ok&&x.type==="basic"){c.put(r,x.clone()).catch(()=>{})}return x});
 if(m){net.catch(()=>{});return m}
