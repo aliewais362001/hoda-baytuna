@@ -1066,9 +1066,9 @@ function ptToday(){const d=new Date();return PT.day(d.getFullYear(),d.getMonth()
 const PLACES=[["SA","السعودية","Saudi Arabia",4],["AE","الإمارات","United Arab Emirates",4],["KW","الكويت","Kuwait",4],["QA","قطر","Qatar",4],["BH","البحرين","Bahrain",4],["OM","عُمان","Oman",4],["YE","اليمن","Yemen",4],["EG","مصر","Egypt",5],["JO","الأردن","Jordan",3],["PS","فلسطين","Palestine",3],["SY","سوريا","Syria",3],["LB","لبنان","Lebanon",3],["IQ","العراق","Iraq",3],["SD","السودان","Sudan",3],["LY","ليبيا","Libya",3],["TN","تونس","Tunisia",3],["DZ","الجزائر","Algeria",3],["MA","المغرب","Morocco",3],["US","أمريكا","United States",2],["CA","كندا","Canada",2],["GB","بريطانيا","United Kingdom",3],["FR","فرنسا","France",3],["DE","ألمانيا","Germany",3],["PK","باكستان","Pakistan",1],["IN","الهند","India",1],["BD","بنغلاديش","Bangladesh",1]];
 const METH={1:"جامعة كراتشي",2:"ISNA",3:"رابطة العالم الإسلامي",4:"أم القرى",5:"الهيئة المصرية العامة للمساحة"};
 function methName(m){return METH[m]||("طريقة رقم "+m)}
-function place(){try{const p=JSON.parse(localStorage.getItem("place"));if(p&&p.cc)return p}catch(e){}return{cc:"SA",ar:"السعودية",en:"Saudi Arabia",m:4,city:"الرياض",label:"الرياض، السعودية"}}
+function place(){try{const p=JSON.parse(localStorage.getItem("place"));if(p&&p.cc)return p}catch(e){}return{cc:"",ar:"",en:"",m:4,city:"",label:"",none:true}}
 let PTAPI=null,PTSRC="";
-function ptFetch(_try){const P=place();const key="pt-"+new Date().toISOString().slice(0,10)+"-"+(P.lat?P.lat.toFixed(2)+","+P.lon.toFixed(2):P.cc+"-"+P.city);
+function ptFetch(_try){const P=place();if(P.none){PTAPI=null;return}const key="pt-"+new Date().toISOString().slice(0,10)+"-"+(P.lat?P.lat.toFixed(2)+","+P.lon.toFixed(2):P.cc+"-"+P.city);
  try{const c=JSON.parse(localStorage.getItem(key));if(c&&c.fajr!==undefined){PTAPI=c;PTSRC="aladhan.com ("+methName(P.m)+")";return}}catch(e){}
  if(!navigator.onLine)return;
  const d=new Date(),ds=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
@@ -1096,7 +1096,7 @@ function autoLocate(){if(GEO_TRIED||place().manual||!navigator.geolocation||!nav
 autoLocate();
 window.addEventListener("online",()=>{GEO_TRIED=false;autoLocate();PTAPI=null;ptFetch()});
 function ptGet(){const t=PTAPI||(place().cc==="SA"&&!place().lat?ptToday():null);if(t&&!isNaN(t.sunrise)&&t.duha===undefined)t.duha=t.sunrise+0.25;return t||{fajr:NaN,sunrise:NaN,duha:NaN,dhuhr:NaN,asr:NaN,maghrib:NaN,isha:NaN}}
-function ptSrc(){if(PTAPI)return"المصدر: "+PTSRC;const P=place();return(P.cc==="SA"&&!P.lat&&(!P.city||P.city==="بريدة"))?"حساب فلكي محلي بطريقة أم القرى لبريدة (احتياطي عند انقطاع الاتصال)":"المصدر: aladhan.com ("+methName(P.m)+") — لم تصل المواقيت بعد"}
+function ptSrc(){if(PTAPI)return"المصدر: "+PTSRC;const P=place();return(P.cc==="SA"&&!P.lat&&(!P.city||P.city==="بريدة"))?"حساب فلكي محلي احتياطي عند انقطاع الاتصال (تقريبي، وقد يفرق دقائق عن مدينتك)":"المصدر: aladhan.com ("+methName(P.m)+") — لم تصل المواقيت بعد"}
 /* ===== Fajr initiative ===== */
 function fjToday(){return new Date().toISOString().slice(0,10)}
 const FP=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
@@ -1133,6 +1133,16 @@ function ptHTML(){const T=ptGet();const P=place();
  const names=[["fajr","الفجر",1],["sunrise","الشروق",0],["duha","الضحى",0],["dhuhr","الظهر",1],["asr","العصر",1],["maghrib","المغرب",1],["isha","العشاء",1]];
  const nx=ptNext(T);const hj=hijriToday();
  const esc=v=>String(v||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+ if(P.none)return `<div class="card ptc"><div class="row" style="justify-content:space-between;align-items:center"><span class="chip">${I.clock} مواقيت الصلاة</span><span class="chip ok">المدينة غير محددة</span></div>
+ <div class="ptn">${I.bellc} اختر مدينتك لعرض مواقيت الصلاة</div>
+ <small style="color:var(--mut);display:block;margin-top:6px">التطبيق لا يفترض مدينة من نفسه. اختر مدينتك مرة واحدة، أو استخدم موقع الجهاز.</small>
+ <details class="ptmanual" open style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:var(--p)">اختيار المدينة</summary>
+ <div class="ptform">
+  <label>الدولة<select id="ptcountry">${PLACES.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("")}</select></label>
+  <label>المدينة<input id="ptcity" type="text" value="" placeholder="اكتب اسم مدينتك" autocomplete="address-level2"></label>
+ </div>
+ <div class="ptacts"><button class="btn" id="ptsave" type="button">حفظ المدينة</button><button class="btn alt" id="ptlocate" type="button">استخدام موقع الجهاز</button></div>
+ <small style="color:var(--mut);display:block;margin-top:6px">اختيارك يُحفظ على جهازك فقط.</small></details></div>`;
  return `<div class="card ptc"><div class="row" style="justify-content:space-between;align-items:center"><span class="chip">${I.clock} مواقيت الصلاة</span><span class="chip ok">${esc(P.label||P.city||"")}</span></div>
  <div class="ptn">${I.bellc} الصلاة القادمة: <span id="ptcount" data-next="${nx.key}">${nx.name} ${fmtT(nx.at)}${isNaN(nx.diff)?"":" · "+ptRemain(nx.diff)}</span></div>
  <div class="ptmeta">${hj?`<span class="chip">${hj}</span>`:""}<span class="chip">طريقة الحساب: ${methName(P.m)}</span><span>${ptSrc()}</span></div>
@@ -1141,7 +1151,7 @@ function ptHTML(){const T=ptGet();const P=place();
  <details class="ptmanual" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:var(--p)">تغيير المدينة يدويًا</summary>
  <div class="ptform">
   <label>الدولة<select id="ptcountry">${PLACES.map(x=>`<option value="${x[0]}"${x[0]===P.cc?" selected":""}>${x[1]}</option>`).join("")}</select></label>
-  <label>المدينة<input id="ptcity" type="text" value="${esc(P.city||"")}" placeholder="مثال: بريدة" autocomplete="address-level2"></label>
+  <label>المدينة<input id="ptcity" type="text" value="${esc(P.city||"")}" placeholder="اكتب اسم مدينتك" autocomplete="address-level2"></label>
  </div>
  <div class="ptacts"><button class="btn" id="ptsave" type="button">حفظ المدينة</button><button class="btn alt" id="ptlocate" type="button">استخدام موقع الجهاز</button></div>
  <small style="color:var(--mut);display:block;margin-top:6px">اختيارك اليدوي يُحفظ على جهازك فقط.</small></details>
