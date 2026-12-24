@@ -1066,7 +1066,7 @@ function ptToday(){const d=new Date();return PT.day(d.getFullYear(),d.getMonth()
 const PLACES=[["SA","السعودية","Saudi Arabia",4],["AE","الإمارات","United Arab Emirates",4],["KW","الكويت","Kuwait",4],["QA","قطر","Qatar",4],["BH","البحرين","Bahrain",4],["OM","عُمان","Oman",4],["YE","اليمن","Yemen",4],["EG","مصر","Egypt",5],["JO","الأردن","Jordan",3],["PS","فلسطين","Palestine",3],["SY","سوريا","Syria",3],["LB","لبنان","Lebanon",3],["IQ","العراق","Iraq",3],["SD","السودان","Sudan",3],["LY","ليبيا","Libya",3],["TN","تونس","Tunisia",3],["DZ","الجزائر","Algeria",3],["MA","المغرب","Morocco",3],["US","أمريكا","United States",2],["CA","كندا","Canada",2],["GB","بريطانيا","United Kingdom",3],["FR","فرنسا","France",3],["DE","ألمانيا","Germany",3],["PK","باكستان","Pakistan",1],["IN","الهند","India",1],["BD","بنغلاديش","Bangladesh",1]];
 const METH={1:"جامعة كراتشي",2:"ISNA",3:"رابطة العالم الإسلامي",4:"أم القرى",5:"الهيئة المصرية العامة للمساحة"};
 function methName(m){return METH[m]||("طريقة رقم "+m)}
-function place(){try{const p=JSON.parse(localStorage.getItem("place"));if(p&&p.cc)return p}catch(e){}return{cc:"SA",ar:"السعودية",en:"Saudi Arabia",m:4,city:"بريدة",label:"بريدة، السعودية"}}
+function place(){try{const p=JSON.parse(localStorage.getItem("place"));if(p&&p.cc)return p}catch(e){}return{cc:"SA",ar:"السعودية",en:"Saudi Arabia",m:4,city:"الرياض",label:"الرياض، السعودية"}}
 let PTAPI=null,PTSRC="";
 function ptFetch(_try){const P=place();const key="pt-"+new Date().toISOString().slice(0,10)+"-"+(P.lat?P.lat.toFixed(2)+","+P.lon.toFixed(2):P.cc+"-"+P.city);
  try{const c=JSON.parse(localStorage.getItem(key));if(c&&c.fajr!==undefined){PTAPI=c;PTSRC="aladhan.com ("+methName(P.m)+")";return}}catch(e){}
